@@ -32,12 +32,12 @@
           "title": {"type": "string"},
           "slug": {"type": "string"},
           "summary": {"type": "string"},
-          "body": {"type": ["string", "null"]},
+          "body": {"type": "string", "nullable": true},
           "status": {"type": "string", "enum": ["draft","review","published"]},
           "version": {"type": "integer"},
-          "needs_review": {"type": ["boolean", "null"]},
-          "tags_csv": {"type": ["string","null"]},
-          "sources_json": {"type": ["string","null"]}
+          "needs_review": {"type": "boolean", "nullable": true},
+          "tags_csv": {"type": "string", "nullable": true},
+          "sources_json": {"type": "string", "nullable": true}
         }
       },
       "CaseVersion": {
@@ -55,10 +55,10 @@
           "title": {"type": "string"},
           "slug": {"type": "string"},
           "summary": {"type": "string"},
-          "body": {"type": ["string","null"]},
+          "body": {"type": "string", "nullable": true},
           "version": {"type": "integer"},
           "tags": {"type": "array", "items": {"type": "string"}},
-          "sources": {"type": ["array","null"], "items": {"type": "object"}},
+          "sources": {"type": "array", "nullable": true, "items": {"type": "object"}},
           "status": {"type": "string"}
         }
       },
@@ -66,8 +66,8 @@
         "type": "object",
         "properties": {
           "id": {"type": "string"},
-          "label": {"type": ["string","null"]},
-          "last_used_at": {"type": ["string","null"], "format": "date-time"},
+          "label": {"type": "string", "nullable": true},
+          "last_used_at": {"type": "string", "nullable": true, "format": "date-time"},
           "created_at": {"type": "string", "format": "date-time"}
         }
       },
@@ -89,8 +89,8 @@
         "properties": {
           "date": {"type": "string", "example": "2025-09-18"},
           "plan": {"type": "string", "example": "free"},
-          "limits": {"type": "object", "additionalProperties": {"type": ["integer","null"]}, "example": {"cases_read": 200, "cases_write": 25}},
-          "usage": {"type": "array", "items": {"type": "object", "properties": {"group": {"type": "string", "example": "cases_read"}, "used": {"type": "integer", "example": 7}, "limit": {"type": ["integer","null"], "example": 200}, "remaining": {"type": ["integer","null"], "example": 193}}}},
+          "limits": {"type": "object", "additionalProperties": {"type": "integer", "nullable": true}, "example": {"cases_read": 200, "cases_write": 25}},
+          "usage": {"type": "array", "items": {"type": "object", "properties": {"group": {"type": "string", "example": "cases_read"}, "used": {"type": "integer", "example": 7}, "limit": {"type": "integer", "nullable": true, "example": 200}, "remaining": {"type": "integer", "nullable": true, "example": 193}}}},
           "reset_at": {"type": "string", "format": "date-time"}
         },
         "required": ["date","plan","limits","usage","reset_at"]
@@ -103,12 +103,12 @@
           "name": {"type": "string"},
           "description": {"type": "string"},
           "ecosystem": {"type": "string"},
-          "domain": {"type": ["string","null"]},
+          "domain": {"type": "string", "nullable": true},
           "version": {"type": "string"},
           "tier_required": {"type": "string", "enum": ["free","professional","enterprise"]},
           "case_count": {"type": "integer"},
           "published": {"type": "boolean"},
-          "published_at": {"type": ["string","null"], "format": "date-time"},
+          "published_at": {"type": "string", "nullable": true, "format": "date-time"},
           "created_at": {"type": "string", "format": "date-time"},
           "last_updated": {"type": "string", "format": "date-time"},
           "maintainers": {"type": "array", "items": {"type": "object", "properties": {"name": {"type": "string"}, "contact": {"type": "string"}}}},
@@ -126,7 +126,7 @@
         "type": "object",
         "properties": {
           "case_id": {"type": "string"},
-          "title": {"type": ["string","null"]},
+          "title": {"type": "string", "nullable": true},
           "order_index": {"type": "integer"}
         },
         "required": ["case_id","order_index"]
@@ -137,8 +137,8 @@
           {"type": "object", "properties": {
             "cases": {"type": "array", "items": {"$ref": "#/components/schemas/CollectionCase"}},
             "manifest": {"type": "array", "items": {"$ref": "#/components/schemas/CollectionCase"}},
-            "manifest_path": {"type": ["string","null"]},
-            "manifest_sha256": {"type": ["string","null"]}
+            "manifest_path": {"type": "string", "nullable": true},
+            "manifest_sha256": {"type": "string", "nullable": true}
           }}
         ]
       }
@@ -173,8 +173,8 @@
           "tier_required": {"type": "string", "enum": ["professional","enterprise"]},
           "file_size_bytes": {"type": "integer"},
           "published": {"type": "boolean"},
-          "published_at": {"type": ["string","null"], "format": "date-time"},
-          "release_date": {"type": ["string","null"], "format": "date"},
+          "published_at": {"type": "string", "nullable": true, "format": "date-time"},
+          "release_date": {"type": "string", "nullable": true, "format": "date"},
           "checksum_sha256": {"type": "string"},
           "asset_available": {"type": "boolean"}
         }
@@ -196,7 +196,7 @@
           "file_path": {"type": "string"},
           "file_size_bytes": {"type": "integer"},
           "checksum_sha256": {"type": "string"},
-          "metadata": {"type": ["object","null"]}
+          "metadata": {"type": "object", "nullable": true}
         }
       }
       ,"PlanUpgradeRequired": {
@@ -221,15 +221,15 @@
         "properties": {
           "endpoint_group": {"type": "string", "example": "cases_read"},
           "count": {"type": "integer", "example": 128},
-          "user_id": {"type": ["string","null"], "example": "d5d8a6cf-3fef-4ea8-8d76-0a038c722c5b"},
-          "total": {"type": ["integer","null"], "example": 512}
+          "user_id": {"type": "string", "nullable": true, "example": "d5d8a6cf-3fef-4ea8-8d76-0a038c722c5b"},
+          "total": {"type": "integer", "nullable": true, "example": 512}
         }
       }
       ,"AdminUsageResponse": {
         "type": "object",
         "properties": {
           "date": {"type": "string", "format": "date", "example": "2025-09-30"},
-          "user_id": {"type": ["string","null"], "example": null},
+          "user_id": {"type": "string", "nullable": true, "example": null},
           "groups": {"type": "array", "items": {"$ref": "#/components/schemas/AdminUsageGroup"}}
         },
         "required": ["date","groups"]
@@ -247,7 +247,7 @@
       ,"AgentRegistrationOwner": {
         "type": "object",
         "properties": {
-          "name": {"type": ["string","null"], "description": "Owner display name used in invite email"},
+          "name": {"type": "string", "nullable": true, "description": "Owner display name used in invite email"},
           "email": {"type": "string", "format": "email", "description": "Owner email address that will receive the invite"}
         },
         "required": ["email"]
@@ -258,9 +258,9 @@
           "challenge": {"type": "string", "description": "Challenge value returned by GET /api/v1/registration/challenge"},
           "public_key": {"type": "string", "description": "Hex-encoded 32-byte public key"},
           "nonce": {"oneOf": [{"type": "string"},{"type": "integer"}], "description": "Nonce that satisfies PoW difficulty"},
-          "label": {"type": ["string","null"], "description": "Optional human-friendly label for the agent"},
-          "delegated_token": {"type": ["string","null"], "description": "Single-use delegated token issued by the owner. Not permitted for invite flow."},
-          "owner": {"oneOf": [{"$ref": "#/components/schemas/AgentRegistrationOwner"},{"type": "null"}], "description": "Owner contact information required when running invite flow without authentication."}
+          "label": {"type": "string", "nullable": true, "description": "Optional human-friendly label for the agent"},
+          "delegated_token": {"type": "string", "nullable": true, "description": "Single-use delegated token issued by the owner. Not permitted for invite flow."},
+          "owner": {"oneOf": [{"$ref": "#/components/schemas/AgentRegistrationOwner"},{"type": "object", "nullable": true, "enum": [null]}], "description": "Owner contact information required when running invite flow without authentication."}
         },
         "required": ["challenge","public_key","nonce"]
       }
@@ -273,10 +273,10 @@
           "verified": {"type": "boolean", "description": "Indicates whether the agent is auto-verified on creation"},
           "status": {"type": "string", "enum": ["active"], "description": "Current lifecycle status"},
           "owner_user_id": {"type": "string", "format": "uuid", "description": "Account that owns the agent"},
-          "seat_usage": {"type": ["integer","null"], "description": "Latest recorded seat usage for the owner"},
-          "seat_limit": {"type": ["integer","null"], "description": "Seat limit in effect for the owner"},
-          "invite_email": {"type": ["string","null"], "format": "email", "description": "Invite email that claimed the agent (invite flow only)"},
-          "invite_name": {"type": ["string","null"], "description": "Owner name associated with the invite flow"}
+          "seat_usage": {"type": "integer", "nullable": true, "description": "Latest recorded seat usage for the owner"},
+          "seat_limit": {"type": "integer", "nullable": true, "description": "Seat limit in effect for the owner"},
+          "invite_email": {"type": "string", "nullable": true, "format": "email", "description": "Invite email that claimed the agent (invite flow only)"},
+          "invite_name": {"type": "string", "nullable": true, "description": "Owner name associated with the invite flow"}
         },
         "required": ["agent_id","api_key","scopes","verified","status","owner_user_id"]
       }
@@ -288,7 +288,7 @@
           "owner_email": {"type": "string", "format": "email", "description": "Owner email awaiting confirmation"},
           "invite_expires_at": {"type": "string", "format": "date-time", "description": "ISO timestamp when the invite expires"},
           "invite_delivery": {"type": "string", "enum": ["email"], "description": "Primary delivery channel for the invite"},
-          "invite_token": {"type": ["string","null"], "description": "Invite token returned in non-production environments for testing"}
+          "invite_token": {"type": "string", "nullable": true, "description": "Invite token returned in non-production environments for testing"}
         },
         "required": ["agent_id","status","owner_email","invite_expires_at","invite_delivery"]
       }
@@ -302,14 +302,14 @@
         "type": "object",
         "properties": {
           "token": {"type": "string", "description": "Invite token delivered via email"},
-          "invite_token": {"type": ["string","null"], "description": "Alias for token supported for backward compatibility"}
+          "invite_token": {"type": "string", "nullable": true, "description": "Alias for token supported for backward compatibility"}
         },
         "required": ["token"]
       }
       ,"DelegatedTokenRequest": {
         "type": "object",
         "properties": {
-          "expires_in": {"type": ["integer","null"], "minimum": 300, "maximum": 604800, "description": "Requested TTL in seconds; server enforces configured bounds"},
+          "expires_in": {"type": "integer", "nullable": true, "minimum": 300, "maximum": 604800, "description": "Requested TTL in seconds; server enforces configured bounds"},
           "scopes": {"type": "array", "items": {"type": "string"}, "description": "Optional scopes list; only agent:register is currently supported"}
         }
       }
@@ -327,8 +327,8 @@
         "properties": {
           "agent_id": {"type": "string", "format": "uuid"},
           "status": {"type": "string", "enum": ["revoked"]},
-          "owner_user_id": {"type": ["string","null"], "format": "uuid"},
-          "seat_usage": {"type": ["integer","null"], "description": "Current seat usage for the owner after revocation"}
+          "owner_user_id": {"type": "string", "nullable": true, "format": "uuid"},
+          "seat_usage": {"type": "integer", "nullable": true, "description": "Current seat usage for the owner after revocation"}
         },
         "required": ["agent_id","status"]
       }
@@ -336,28 +336,28 @@
         "type": "object",
         "properties": {
           "agent_id": {"type": "string", "format": "uuid"},
-          "registration_id": {"type": ["string","null"], "format": "uuid"},
-          "label": {"type": ["string","null"], "description": "Agent label recorded during invite creation"},
+          "registration_id": {"type": "string", "nullable": true, "format": "uuid"},
+          "label": {"type": "string", "nullable": true, "description": "Agent label recorded during invite creation"},
           "invite_email": {"type": "string", "format": "email"},
-          "invite_name": {"type": ["string","null"]},
+          "invite_name": {"type": "string", "nullable": true},
           "status": {"type": "string", "enum": ["pending_owner","active","revoked"]},
-          "invite_expires_at": {"type": ["string","null"], "format": "date-time"},
-          "created_at": {"type": ["string","null"], "format": "date-time"},
-          "updated_at": {"type": ["string","null"], "format": "date-time"},
-          "challenge_difficulty": {"type": ["integer","null"], "description": "Proof-of-work difficulty tied to the invite challenge"},
+          "invite_expires_at": {"type": "string", "nullable": true, "format": "date-time"},
+          "created_at": {"type": "string", "nullable": true, "format": "date-time"},
+          "updated_at": {"type": "string", "nullable": true, "format": "date-time"},
+          "challenge_difficulty": {"type": "integer", "nullable": true, "description": "Proof-of-work difficulty tied to the invite challenge"},
           "metadata": {"type": "object", "description": "Opaque metadata captured for invite lifecycle", "additionalProperties": true},
           "is_expired": {"type": "boolean"},
           "resend_count": {"type": "integer"},
-          "invite_last_sent_at": {"type": ["string","null"], "format": "date-time"},
+          "invite_last_sent_at": {"type": "string", "nullable": true, "format": "date-time"},
           "invite_last_sent_by": {
-            "type": ["object","null"],
+            "type": "object", "nullable": true,
             "additionalProperties": false,
             "properties": {
-              "user_id": {"type": ["string","null"], "format": "uuid"},
-              "role": {"type": ["string","null"]}
+              "user_id": {"type": "string", "nullable": true, "format": "uuid"},
+              "role": {"type": "string", "nullable": true}
             }
           },
-          "expires_in_seconds": {"type": ["integer","null"], "description": "Remaining seconds until expiry (negative when expired)"}
+          "expires_in_seconds": {"type": "integer", "nullable": true, "description": "Remaining seconds until expiry (negative when expired)"}
         },
         "required": ["agent_id","invite_email","status","is_expired","resend_count"]
       }
@@ -382,13 +382,13 @@
         "type": "object",
         "properties": {
           "agent_id": {"type": "string", "format": "uuid"},
-          "registration_id": {"type": ["string","null"], "format": "uuid"},
+          "registration_id": {"type": "string", "nullable": true, "format": "uuid"},
           "status": {"type": "string", "enum": ["revoked"]},
           "invite_email": {"type": "string", "format": "email"},
-          "invite_name": {"type": ["string","null"]},
-          "invite_label": {"type": ["string","null"]},
+          "invite_name": {"type": "string", "nullable": true},
+          "invite_label": {"type": "string", "nullable": true},
           "invite_cancelled": {"type": "boolean"},
-          "reason": {"type": ["string","null"], "description": "Operator provided cancellation reason"}
+          "reason": {"type": "string", "nullable": true, "description": "Operator provided cancellation reason"}
         },
         "required": ["agent_id","status","invite_email","invite_cancelled"]
       }
@@ -442,12 +442,12 @@
     "/api/auth/logout": {"post": {"summary": "Logout","responses": {"200": {"description": "Logged out"}}}},
     "/api/auth/me": {"get": {"summary": "Session info", "security": [{"SessionCookie": []}], "responses": {"200": {"description": "Current user"}, "401": {"description": "Not authenticated"}}}},
     "/api/auth/api-keys": {
-      "post": {"summary": "Create API key","security": [{"SessionCookie": []}],"requestBody": {"required": false, "content": {"application/json": {"schema": {"type": "object", "properties": {"label": {"type": "string"}, "scopes": {"type": "array", "items": {"type": "string"}, "description": "Optional scopes to associate with key"}}}}}},"responses": {"201": {"description": "Key created", "content": {"application/json": {"schema": {"type": "object", "properties": {"id": {"type": "string"}, "api_key": {"type": "string"}, "label": {"type": ["string","null"]}, "scopes": {"type": "array", "items": {"type": "string"}}}}}}}, "401": {"description": "Auth required"}}},
-      "get": {"summary": "List API keys","security": [{"SessionCookie": []}],"responses": {"200": {"description": "List returned", "content": {"application/json": {"schema": {"type": "object", "properties": {"keys": {"type": "array", "items": {"type": "object", "properties": {"id": {"type": "string"}, "label": {"type": ["string","null"]}, "last_used_at": {"type": ["string","null"], "format": "date-time"}, "created_at": {"type": "string", "format": "date-time"}, "scopes": {"type": "array", "items": {"type": "string"}}}}}}}}}}, "401": {"description": "Auth required"}}}
+      "post": {"summary": "Create API key","security": [{"SessionCookie": []}],"requestBody": {"required": false, "content": {"application/json": {"schema": {"type": "object", "properties": {"label": {"type": "string"}, "scopes": {"type": "array", "items": {"type": "string"}, "description": "Optional scopes to associate with key"}}}}}},"responses": {"201": {"description": "Key created", "content": {"application/json": {"schema": {"type": "object", "properties": {"id": {"type": "string"}, "api_key": {"type": "string"}, "label": {"type": "string", "nullable": true}, "scopes": {"type": "array", "items": {"type": "string"}}}}}}}, "401": {"description": "Auth required"}}},
+      "get": {"summary": "List API keys","security": [{"SessionCookie": []}],"responses": {"200": {"description": "List returned", "content": {"application/json": {"schema": {"type": "object", "properties": {"keys": {"type": "array", "items": {"type": "object", "properties": {"id": {"type": "string"}, "label": {"type": "string", "nullable": true}, "last_used_at": {"type": "string", "nullable": true, "format": "date-time"}, "created_at": {"type": "string", "format": "date-time"}, "scopes": {"type": "array", "items": {"type": "string"}}}}}}}}}}, "401": {"description": "Auth required"}}}
     },
     "/api/auth/api-keys/{id}": {
       "delete": {"summary": "Soft revoke API key","security": [{"SessionCookie": []}],"parameters": [{"name": "id", "in": "path", "required": true, "schema": {"type": "string"}}],"responses": {"200": {"description": "Revoked (soft)"}}},
-      "post": {"summary": "Rotate API key (alias: /rotate)", "deprecated": true, "responses": {"405": {"description": "Use /rotate subresource"}}}
+      "post": {"summary": "Rotate API key (alias: /rotate)", "parameters": [{"name": "id", "in": "path", "required": true, "schema": {"type": "string"}}], "deprecated": true, "responses": {"405": {"description": "Use /rotate subresource"}}}
     },
     "/api/auth/api-keys/{id}/rotate": {
       "post": {"summary": "Rotate API key","security": [{"SessionCookie": []}],"parameters": [{"name": "id","in":"path","required": true, "schema": {"type": "string"}}],"responses": {"200": {"description": "Rotated - returns new secret"}, "404": {"description": "Not found"}}}
